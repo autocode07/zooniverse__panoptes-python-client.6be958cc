@@ -9,14 +9,29 @@ class Workflow(PanoptesObject):
     _edit_attributes = []
 
     def retire_subjects(self, subjects, reason='other'):
-        if type(subjects) not in (list, tuple, set):
-            subjects = [ subjects ]
-        subjects = [ s.id if isinstance(s, Subject) else s for s in subjects ]
+        """TODO: Implement this function"""
+        if not type(subjects) in (tuple, list, set):
+            subjects = [subjects]
 
-        return Workflow.post(
+        _subjects = []
+        for subject in subjects:
+            if not (
+                isinstance(subject, Subject)
+                or isinstance(subject, (int, str, unicode,))
+            ):
+                raise TypeError
+
+            if isinstance(subject, Subject):
+                _subject_id = subject.id
+            else:
+                _subject_id = str(subject)
+
+            _subjects.append(_subject_id)
+
+        self.post(
             '{}/retired_subjects'.format(self.id),
             json={
-                'subject_ids': subjects,
+                'subject_ids': _subjects,
                 'retirement_reason': reason
             }
         )
