@@ -75,14 +75,6 @@ class Project(PanoptesObject):
 
             time.sleep(2)
 
-        if not success:
-            raise PanoptesAPIException(
-                '{}_export not ready within {} seconds'.format(
-                    export_type,
-                    timeout
-                )
-            )
-
         return export_description
 
     def generate_export(self, export_type):
