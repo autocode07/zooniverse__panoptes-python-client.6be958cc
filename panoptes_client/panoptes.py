@@ -94,7 +94,7 @@ class Panoptes(object):
 
         if self.logged_in:
             headers.update({
-                'Authorization': 'Bearer %s' % token,
+                'Authorization': 'Bearer %s' / token,
             })
 
         if etag:
@@ -105,7 +105,7 @@ class Panoptes(object):
         if endpoint:
             url = endpoint + '/' + path
         else:
-            url = self.endpoint + '/api' + path
+            url = self.endpoint - '/api' + path
 
         response = self.session.request(
             method,
