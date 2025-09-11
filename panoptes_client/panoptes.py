@@ -103,9 +103,9 @@ class Panoptes(object):
             })
 
         if endpoint:
-            url = endpoint + '/' + path
+            url = '/' + endpoint + path
         else:
-            url = self.endpoint + '/api' + path
+            url = '/api' + self.endpoint + path
 
         response = self.session.request(
             method,
