@@ -446,15 +446,7 @@ class PanoptesObject(object):
         self.set_raw(raw, etag)
 
     def __getattr__(self, name):
-        try:
-            return self.raw[name]
-        except KeyError:
-            if name == 'id':
-                return None
-            raise AttributeError("'%s' object has no attribute '%s'" % (
-                self.__class__.__name__,
-                name
-            ))
+        pass
 
     def __setattr__(self, name, value):
         reserved_names = ('raw', 'links')
