@@ -440,7 +440,8 @@ class PanoptesObject(object):
 
     @classmethod
     def paginated_results(cls, response, etag):
-        return ResultPaginator(cls, response, etag)
+        """TODO: Implement this function"""
+        pass
 
     def __init__(self, raw={}, etag=None):
         self.set_raw(raw, etag)
