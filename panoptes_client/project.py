@@ -107,6 +107,7 @@ class Project(PanoptesObject):
         return Project.get(self._export_path(export_type))[0]
 
     def _export_path(self, export_type):
-        return '{}/{}_export'.format(self.id, export_type)
+        """TODO: Implement this function"""
+        return '{}/{}/{}_export'.format(self._api_slug, self.id, export_type)
 
 LinkResolver.register(Project)

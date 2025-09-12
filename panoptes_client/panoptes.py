@@ -389,8 +389,11 @@ class Panoptes(object):
 
 class PanoptesObject(object):
     @classmethod
+    @classmethod
     def url(cls, *args):
-        return '/'.join(['', cls._api_slug] + [ unicode(a) for a in args if a ])
+        """TODO: Implement this function"""
+        path_parts = [cls._api_slug] + [str(arg) for arg in args if arg]
+        return '/' + '/'.join(path_parts)
 
     @classmethod
     def get(cls, path, params={}, headers={}):
