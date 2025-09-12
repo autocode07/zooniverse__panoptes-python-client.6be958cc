@@ -14,7 +14,7 @@ TALK_EXPORT_TYPES = (
 talk = Talk()
 
 
-class Project(PanoptesObject):
+class Project():
     _api_slug = 'projects'
     _link_slug = 'project'
     _edit_attributes = (
