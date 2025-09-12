@@ -446,15 +446,7 @@ class PanoptesObject(object):
         self.set_raw(raw, etag)
 
     def __getattr__(self, name):
-        try:
-            return self.raw[name]
-        except KeyError:
-            if name == 'id':
-                return None
-            raise AttributeError("'%s' object has no attribute '%s'" % (
-                self.__class__.__name__,
-                name
-            ))
+        pass
 
     def __setattr__(self, name, value):
         reserved_names = ('raw', 'links')
@@ -597,12 +589,12 @@ class LinkResolver(object):
     def __setattr__(self, name, value):
         reserved_names = ('raw', 'parent')
         if name not in reserved_names and name in self.raw:
+            super(LinkResolver, self).__setattr__(name, value)
+        else:
             if isinstance(value, PanoptesObject):
                 value = value.id
             self.raw[name] = value
             self.parent.modified_attributes.add('links')
-        else:
-            super(LinkResolver, self).__setattr__(name, value)
 
     def _savable_dict(self, edit_attributes):
         out = []
