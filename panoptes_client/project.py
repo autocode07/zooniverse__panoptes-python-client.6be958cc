@@ -49,9 +49,9 @@ class Project(PanoptesObject):
             export = self.describe_export(export_type)
 
         if export_type in TALK_EXPORT_TYPES:
-            media_url = export['data_requests'][0]['url']
-        else:
             media_url = export['media'][0]['src']
+        else:
+            media_url = export['data_requests'][0]['url']
 
         return requests.get(media_url, stream=True)
 
